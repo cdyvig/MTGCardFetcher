@@ -1,6 +1,6 @@
 # MTGCardFetcher
 
-A Bash script that can take input from a given card and store it to a collection.
+A Bash script that can take input from a given card and store it to a collection. Can also take the sum of values for efficient calculation.
 
 ## The Problem
 
@@ -10,35 +10,35 @@ I am a collector of Magic the Gathering cards and I don't have a place to store 
 
 - Calls to the Scryfall API to find cards based off of set and set ID
 - Stores the name of the card and its price in a given file
-- Added functions for requesting if a card is already in the collection and total price of the collection
+- Added functions for finding the total price of the collection
 
 ![System diagram](Diagram.png)
 
 ## Tech Stack
 
 - **Language:** Bash
-- **External tools:** curl, Scryfall API
+- **External tools:** curl, bc, sed, Scryfall API
 
 ## Setup
-
-Step-by-step: how does someone who just cloned your repo get it
-running?
 
 ```bash
 git clone https://github.com/cdyvig/MTGCardFetcher
 cd MTGCardFetcher
-bash MTGCardFetcher   # tbd for when arguments are included
+touch YOUR_FILE.txt
+./CardFetcher.sh YOUR_FILE.txt add SETCODE NUMBER EDITION
 ```
 
 ## Usage
 
 ```bash
-bash MTGCardetcher.sh # plus arguments once implemented
+./CardFetcher.sh YOUR_FILE.txt add khm 346 f //adds a borderless foil Mystic Reflection from Kaldheim
+./CardFetcher.sh YOUR_FILE.txt add sld 446 //adds the Battle Bus from the Fortnite Secret Lair drop
+./CardFetcher.sh YOUR_FILE.txt sum //returns the value of the file, with these two cards it should be ~$17
 ```
 
 ## Roadmap
 
-- [ ] Storing sets in the text file to have more accurate data on if a card is already present
+- [ ] Storing sets in the text file to have more accurate pricing data (finding the price every time instead of using the price at the time of adding)
 - [ ] Searching with just a card name instead of a set number
 - [ ] Removing cards from the collection
 - [ ] Pulling images from Scryfall
